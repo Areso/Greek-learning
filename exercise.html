@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css?v=4">
+    <title>Greek exercise</title>
+  </head>
+  <body class="interactive-page exercise-page">
+    <main class="container">
+      <p id="exercise_series" class="lesson-series"></p>
+      <h1 id="exercise_title" class="lesson-title"></h1>
+      <p id="exercise_load_error" class="exercise-load-error wrong" role="alert" hidden></p>
+      <section class="question-card" aria-labelledby="exercise_title">
+        <div class="exercise-instruction-block">
+          <p id="exercise_instructions" class="exercise-instructions" lang="el"></p>
+          <p id="exercise_instructions_en" class="exercise-instructions-en" lang="en" hidden></p>
+        </div>
+        <ol id="exercise_bullets" lang="el"></ol>
+      </section>
+      <div class="result-section" aria-live="polite">
+        <span id="result_or_correct_answer"></span>
+      </div>
+      <div class="button-group">
+        <button id="ShowCorrect" type="button" onclick="showCorrect()">Show correct</button>
+        <button id="CheckAnswer" class="preferred" type="button" onclick="check()">Check</button>
+      </div>
+      <div class="back-link"><a href="index.html">Back to lessons</a></div>
+    </main>
+    <script src="exercise_page.js?v=4"></script>
+  </body>
+</html>
