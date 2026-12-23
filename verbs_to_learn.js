@@ -12836,7 +12836,7 @@ cards = [
 
   {
     "gr": "αποκλείεται",
-    "en": "to be out of the question",
+    "en": "there is no way (that) / it is out of the question",
     "constructions": ["present", "παρατατικός"],
     "gr_ex": [
       { "present": ["Αποκλείεται να έρθει"] },

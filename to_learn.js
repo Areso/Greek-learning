@@ -13,6 +13,17 @@ personas = [
   "Εσείς(formal/plural)",
   "Αυτοί/Αυτές/Αυτά",
 ]
+// impersonal verbs take no "he/she/it": show nothing if there is only one form,
+// otherwise just singular/plural (must stay one word, practice splits by spaces)
+function personLabel(card, forms, pos) {
+  if (!(card.labels || []).includes("impersonal")) {
+    return personas[pos];
+  }
+  if (forms.filter(form => form !== null).length === 1) {
+    return "";
+  }
+  return pos < 3 ? "(ενικός)" : "(πληθυντικός)";
+}
 function nextCard() {
   const lenCards = cards.length;
   const card_number_to_ask = Math.floor(Math.random() * lenCards);
@@ -59,7 +70,7 @@ function nextCard() {
           const form = cards[card_number_to_ask].ctable[constrId][en_constrName][conjPos];
           // impersonal verbs have null for the persons they don't use
           if (form !== null) {
-            theText += personas[conjPos] + " " + form + "<br>";
+            theText += personLabel(cards[card_number_to_ask], cards[card_number_to_ask].ctable[constrId][en_constrName], conjPos) + " " + form + "<br>";
           }
           conjPos += 1;
         }
@@ -95,7 +106,8 @@ function nextCard() {
       conjPos = usedPersons[Math.floor(Math.random() * usedPersons.length)];
     }
     conjugated        = cards[card_number_to_ask].ctable[constrId][en_constrName][conjPos];
-    question          = personas[conjPos] + " " + conjugated + " <br>";
+    personText        = personLabel(cards[card_number_to_ask], cards[card_number_to_ask].ctable[constrId][en_constrName], conjPos);
+    question          = personText + " " + conjugated + " <br>";
     // first we have pronoun, then verb, then everything else
     correctAnswer     = question.split(' ')[1] 
     replaceParticiple = false;
@@ -112,7 +124,7 @@ function nextCard() {
       questionToAsk[0]  = '----';
     }
     engVerb           = " (" + cards[card_number_to_ask].en + ")";
-    upd_questionToAsk = personas[conjPos] + " " + questionToAsk.join(' ') + engVerb + " [" + en_constrName + "]";
+    upd_questionToAsk = personText + " " + questionToAsk.join(' ') + engVerb + " [" + en_constrName + "]";
     htmlQuestion           = document.getElementById("div_question");
     htmlQuestion.innerHTML = upd_questionToAsk;
   }
