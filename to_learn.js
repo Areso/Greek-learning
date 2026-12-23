@@ -56,7 +56,11 @@ function nextCard() {
       if (lenConj !== 0) {
         while (conjPos < lenConj) {
           console.log("populate conj table")
-          theText += personas[conjPos] + " " + cards[card_number_to_ask].ctable[constrId][en_constrName][conjPos] + "<br>";
+          const form = cards[card_number_to_ask].ctable[constrId][en_constrName][conjPos];
+          // impersonal verbs have null for the persons they don't use
+          if (form !== null) {
+            theText += personas[conjPos] + " " + form + "<br>";
+          }
           conjPos += 1;
         }
       }
@@ -86,14 +90,18 @@ function nextCard() {
       nextCard();
     }
     if (lenConj !== 0) {
-      conjPos = Math.floor(Math.random() * lenConj);
+      // impersonal verbs have null for the persons they don't use
+      const usedPersons = [0, 1, 2, 3, 4, 5].filter(i => cards[card_number_to_ask].ctable[constrId][en_constrName][i]);
+      conjPos = usedPersons[Math.floor(Math.random() * usedPersons.length)];
     }
     conjugated        = cards[card_number_to_ask].ctable[constrId][en_constrName][conjPos];
     question          = personas[conjPos] + " " + conjugated + " <br>";
     // first we have pronoun, then verb, then everything else
     correctAnswer     = question.split(' ')[1] 
     replaceParticiple = false;
-    if (correctAnswer === "να" || correctAnswer === "θα") {
+    // perfect tenses: ask for the verb, not for the auxiliary έχω/είχα
+    const isPerfect = en_constrName === "παρακείμενος" || en_constrName === "υπερσυντέλικος";
+    if (correctAnswer === "να" || correctAnswer === "θα" || isPerfect) {
       correctAnswer = question.split(' ')[2];
       replaceParticiple = true;
     }
@@ -104,7 +112,7 @@ function nextCard() {
       questionToAsk[0]  = '----';
     }
     engVerb           = " (" + cards[card_number_to_ask].en + ")";
-    upd_questionToAsk = personas[conjPos] + " " + questionToAsk.join(' ') + engVerb;
+    upd_questionToAsk = personas[conjPos] + " " + questionToAsk.join(' ') + engVerb + " [" + en_constrName + "]";
     htmlQuestion           = document.getElementById("div_question");
     htmlQuestion.innerHTML = upd_questionToAsk;
   }
